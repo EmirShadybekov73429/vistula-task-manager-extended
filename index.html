@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vistula Task Manager Extended</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Vistula Task Manager <span>Extended</span></h1>
+    <nav>
+      <a href="statistics.html">📊 Statistics</a>
+      <a href="info.json" target="_blank">info.json</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="message" class="message hidden"></p>
+
+    <section class="card">
+      <h2 id="form-title">New task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <label>Title *
+          <input id="task-title" required maxlength="200" placeholder="e.g. Prepare presentation">
+        </label>
+        <label>Description
+          <textarea id="task-description" rows="2" placeholder="Optional"></textarea>
+        </label>
+        <label>Category
+          <select id="task-category"></select>
+        </label>
+        <div class="row">
+          <button type="submit" id="task-submit">Add task</button>
+          <button type="button" id="task-cancel" class="secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Categories</h2>
+      <ul id="category-list" class="chips"></ul>
+      <form id="category-form" class="row">
+        <input id="category-name" required maxlength="50" placeholder="New category name">
+        <button type="submit">Add category</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Tasks</h2>
+      <div class="row filters">
+        <label>Category
+          <select id="filter-category"><option value="">All categories</option></select>
+        </label>
+        <label>Status
+          <select id="filter-status">
+            <option value="">All</option>
+            <option value="false">Incomplete</option>
+            <option value="true">Completed</option>
+          </select>
+        </label>
+      </div>
+      <p id="request-url" class="request"></p>
+      <ul id="task-list" class="tasks"></ul>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
