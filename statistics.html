@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics – Smart Task Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Task <span>Board</span></h1>
+    <nav>
+      <a href="index.html">← Tasks</a>
+      <a href="info.json" target="_blank">info.json</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="message" class="message hidden"></p>
+
+    <section class="card">
+      <h2>Statistics</h2>
+      <ul class="chips">
+        <li>Total tasks: <strong id="total">…</strong></li>
+        <li>Completed: <strong id="completed">…</strong></li>
+        <li>Incomplete: <strong id="incomplete">…</strong></li>
+        <li>Categories: <strong id="categories">…</strong></li>
+      </ul>
+      <p class="request">GET /tasks?select=completed,categories(name) · GET /categories?select=name</p>
+    </section>
+
+    <section class="card">
+      <h2>Tasks per category</h2>
+      <ul id="per-category" class="chips"></ul>
+    </section>
+
+    <p class="muted">Statistics page contributed via Pull Request by student <strong>73380</strong>.</p>
+  </main>
+
+  <script src="api.js"></script>
+  <script>
+    // All numbers are calculated from the live Supabase data, nothing is hardcoded
+    (async function () {
+      try {
+        const [tasks, cats] = await Promise.all([
+          api('/tasks?select=completed,categories(name)'),
+          api('/categories?select=name&order=name')
+        ]);
+        const done = tasks.filter(t => t.completed).length;
+        document.getElementById('total').textContent = tasks.length;
+        document.getElementById('completed').textContent = done;
+        document.getElementById('incomplete').textContent = tasks.length - done;
+        document.getElementById('categories').textContent = cats.length;
+
+        const counts = Object.fromEntries(cats.map(c => [c.name, 0]));
+        let none = 0;
+        tasks.forEach(t => t.categories ? counts[t.categories.name] = (counts[t.categories.name] || 0) + 1 : none++);
+        const items = Object.entries(counts).map(([n, c]) => `<li>${escapeHtml(n)}: <strong>${c}</strong></li>`);
+        if (none) items.push(`<li>No category: <strong>${none}</strong></li>`);
+        document.getElementById('per-category').innerHTML = items.join('') || '<li class="muted">No data</li>';
+      } catch (err) {
+        const box = document.getElementById('message');
+        box.textContent = err.message;
+        box.className = 'message error';
+      }
+    })();
+  </script>
+</body>
+</html>
