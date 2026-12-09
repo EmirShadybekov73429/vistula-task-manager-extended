@@ -5,9 +5,9 @@ Task manager with **categories**, built with HTML, CSS and JavaScript, using **S
 **Student ID:** 73429
 **Course:** Team Project – IT, Vistula University
 
-🔗 **Live application:** https://USERNAME.github.io/vistula-task-manager-extended/
-📊 **Statistics page:** https://USERNAME.github.io/vistula-task-manager-extended/statistics.html
-ℹ️ **info.json:** https://USERNAME.github.io/vistula-task-manager-extended/info.json
+🔗 **Live application:** https://EmirShadybekov73429.github.io/vistula-task-manager-extended/
+📊 **Statistics page:** https://EmirShadybekov73429.github.io/vistula-task-manager-extended/statistics.html
+ℹ️ **info.json:** https://EmirShadybekov73429.github.io/vistula-task-manager-extended/info.json
 
 ## Features
 
