@@ -115,4 +115,4 @@ curl -X PATCH "$URL/tasks?id=eq.1" -H "apikey: $KEY" -H "Authorization: Bearer $
 ## Team collaboration (Pull Requests)
 
 - Partner's PR in this repository (`statistics.html`): LINK_TO_MERGED_PR_IN_MY_REPO
-- My PR in partner's repository: LINK_TO_MERGED_PR_IN_PARTNER_REPO
+- My PR in partner's repository: https://github.com/EmirShadybekov73429/vistula-task-manager-extended/pull/1
